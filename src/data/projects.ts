@@ -38,6 +38,8 @@ export interface Project {
    */
   imageFit?: "cover" | "contain";
   award?: Award;
+  /** Architecture diagram, also linked at full size from the project body. */
+  diagram?: string;
   code?: string;
   demo?: string;
   featured?: boolean;
@@ -69,6 +71,9 @@ const raw: Project[] = [
     id: "trasgo",
     order: 2,
     name: "Trasgo",
+    images: ["/projects/diagrams/trasgo.webp"],
+    imageFit: "contain",
+    diagram: "/projects/diagrams/trasgo.webp",
     stack: ["Go", "gRPC", "Protocol Buffers", "NATS JetStream", "SQLite", "S3", "Python", "Svelte", "Docker"],
     tags: ["personal"],
     detail: {
@@ -95,6 +100,9 @@ const raw: Project[] = [
     id: "moseb",
     order: 4,
     name: { es: "Clínica MOSEB — Gestión hospitalaria", en: "Clínica MOSEB — Hospital Management" },
+    images: ["/projects/diagrams/moseb.webp"],
+    imageFit: "contain",
+    diagram: "/projects/diagrams/moseb.webp",
     stack: ["Go", "PostgreSQL", "Next.js", "React", "TypeScript", "OpenAPI", "Docker"],
     tags: ["cliente"],
     detail: {
@@ -106,11 +114,14 @@ const raw: Project[] = [
     id: "senda",
     order: 5,
     name: "Senda",
-    stack: ["Go", "Gin", "MongoDB", "MinIO", "Redis", "Ollama", "WebSockets"],
+    images: ["/projects/diagrams/senda.webp"],
+    imageFit: "contain",
+    diagram: "/projects/diagrams/senda.webp",
+    stack: ["Go", "Gin", "MongoDB", "MinIO", "Redis", "OpenRouter", "WebSockets"],
     tags: ["personal", "wip"],
     detail: {
-      es: "Extractor de documentos en Go que procesa PDFs localmente con LLMs vía Ollama. Content-Addressable Storage (SHA-256 + MinIO) para evitar duplicados, MongoDB para persistencia, cola en Redis para procesamiento asíncrono y actualizaciones en tiempo real por WebSockets.",
-      en: "Go document extractor that processes PDFs locally with LLMs via Ollama. Content-Addressable Storage (SHA-256 + MinIO) to avoid duplicates, MongoDB for persistence, a Redis queue for async processing and real-time updates over WebSockets.",
+      es: "Extractor de documentos en Go que analiza PDFs con LLMs vía OpenRouter. Content-Addressable Storage (SHA-256 + MinIO) para evitar duplicados, MongoDB para persistencia, cola en Redis para procesamiento asíncrono y actualizaciones en tiempo real por WebSockets.",
+      en: "Go document extractor that analyzes PDFs with LLMs via OpenRouter. Content-Addressable Storage (SHA-256 + MinIO) to avoid duplicates, MongoDB for persistence, a Redis queue for async processing and real-time updates over WebSockets.",
     },
     code: "https://github.com/whoAngeel/senda",
   },

@@ -63,6 +63,7 @@ export const es = {
     prevShot: (name: string) => `Captura anterior de ${name}`,
     nextShot: (name: string) => `Siguiente captura de ${name}`,
     demo: "demo",
+    diagram: "arquitectura",
     code: "código",
     of: (name: string) => `de ${name}`,
     award: { ganador: "GANADOR", top: "TOP NACIONAL" },

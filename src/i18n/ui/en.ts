@@ -61,6 +61,7 @@ export const en: UI = {
     prevShot: (name) => `Previous screenshot of ${name}`,
     nextShot: (name) => `Next screenshot of ${name}`,
     demo: "demo",
+    diagram: "architecture",
     code: "code",
     of: (name) => `for ${name}`,
     award: { ganador: "WINNER", top: "NATIONAL TOP" },
