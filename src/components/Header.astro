@@ -35,14 +35,14 @@ const languages = locales.map((l) => ({
 >
   <!-- < lg: brand + language + CV on row 1, nav as a scrollable tab strip on row 2. -->
   <div class="contents lg:flex items-center gap-8 min-w-0">
-    <a href="#inicio" class="brand-link shrink-0 text-sm font-semibold text-charm-text no-underline select-none">
+    <a href="#inicio" class="brand-link shrink-0 py-1.5 text-sm font-semibold text-charm-text no-underline select-none">
       whoAngeel<span class="brand-cursor" aria-hidden="true">_</span>
     </a>
     <nav aria-label={t.nav.label} class="nav-scroll col-span-2 row-start-2 min-w-0 overflow-x-auto">
-      <ul class="flex items-center gap-x-5 sm:gap-x-7 text-xs sm:text-sm py-1 lg:py-0">
+      <ul class="flex items-center gap-x-5 sm:gap-x-7 text-xs sm:text-sm">
         {links.map((l) => (
           <li class="shrink-0">
-            <a href={l.href} class="nav-link text-charm-muted">{l.label}</a>
+            <a href={l.href} class="nav-link inline-block py-2 text-charm-muted">{l.label}</a>
           </li>
         ))}
       </ul>
@@ -99,7 +99,7 @@ const languages = locales.map((l) => ({
 
   .lang-link {
     display: inline-block;
-    padding: 0.15rem 0.4rem;
+    padding: 0.35rem 0.5rem;
     color: var(--charm-muted);
     text-decoration: none;
     border-radius: 2px;

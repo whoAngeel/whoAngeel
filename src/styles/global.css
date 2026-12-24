@@ -34,7 +34,7 @@
 
   /*
    * Terminal cell grid. The page background, the mouse "block cursor"
-   * (Layout.astro) and the loader all share these values so that every
+   * (Layout.astro) share these values so that every
    * painted cell lands exactly on a grid cell.
    */
   --cell-w: 10px;
@@ -356,7 +356,7 @@ a:hover {
 .nav-link::after {
   content: '';
   position: absolute;
-  bottom: -2px;
+  bottom: 0.25rem;
   left: 0;
   width: 0;
   height: 1px;

@@ -42,17 +42,17 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   {(p.code || p.demo || p.diagram) && (
     <div class="project-links mt-auto pt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-dashed border-charm-border font-mono text-sm">
       {p.demo && (
-        <a href={p.demo} target="_blank" rel="noopener noreferrer" class="no-underline">
+        <a href={p.demo} target="_blank" rel="noopener noreferrer" class="py-1 no-underline">
           {t.projects.demo} ↗<span class="sr-only"> {t.projects.of(name)} {t.a11y.opensNewTab}</span>
         </a>
       )}
       {p.diagram && (
-        <a href={base + p.diagram} target="_blank" rel="noopener noreferrer" class="no-underline">
+        <a href={base + p.diagram} target="_blank" rel="noopener noreferrer" class="py-1 no-underline">
           {t.projects.diagram} ↗<span class="sr-only"> {t.projects.of(name)} {t.a11y.opensNewTab}</span>
         </a>
       )}
       {p.code && (
-        <a href={p.code} target="_blank" rel="noopener noreferrer" class="no-underline">
+        <a href={p.code} target="_blank" rel="noopener noreferrer" class="py-1 no-underline">
           {t.projects.code} ↗<span class="sr-only"> {t.projects.of(name)} {t.a11y.opensNewTab}</span>
         </a>
       )}

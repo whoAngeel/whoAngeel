@@ -72,8 +72,8 @@ export const achievements: Achievement[] = [
     issuer: "NASA",
     date: "2025",
     summary: {
-      es: "Top nacional con Exoplanets with AI: modelos predictivos sobre datos abiertos de misiones espaciales para analizar habitabilidad.",
-      en: "National top with Exoplanets with AI: predictive models over open space-mission data to analyze habitability.",
+      es: "Top nacional con Exoplanets with AI: modelos predictivos entrenados con datos abiertos de misiones espaciales.",
+      en: "National top with Exoplanets with AI: predictive models trained on open space-mission data.",
     },
     projectId: "exoplanets",
   },

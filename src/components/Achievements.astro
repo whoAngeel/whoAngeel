@@ -17,8 +17,6 @@ const t = useTranslations(locale);
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const pad = (n: number) => String(n).padStart(2, "0");
-const wins = achievements.filter((a) => a.kind === "1er-lugar" || a.kind === "ganador").length;
-const highlights = achievements.filter((a) => a.kind === "finalista").length;
 ---
 
 <section id="logros" class="section">
@@ -29,20 +27,11 @@ const highlights = achievements.filter((a) => a.kind === "finalista").length;
     lead={t.sections.achievements.lead}
   />
 
-  <!-- Summary line, like a CLI tool's footer stats. -->
-  <p class="achievements-summary max-w-none font-mono text-xs sm:text-sm text-charm-muted mb-8">
-    <span class="text-charm-text tabular-nums">{wins}</span> {t.achievements.prizes(wins)}
-    {highlights > 0 && (
-      <> · <span class="text-charm-text tabular-nums">{highlights}</span> {t.achievements.tops(highlights)}</>
-    )}
-    · {t.achievements.scope}
-  </p>
-
   <ol class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8" role="list">
-    {achievements.map((a, i) => (
+    {achievements.map((a) => (
       <li class="achievement-item">
         <Frame as="article" class="achievement-card h-full flex flex-col" aria-labelledby={`logro-${a.id}`}>
-          <Fragment slot="title">cert_{pad(i + 1)}{a.date && <> ─ {a.date}</>}</Fragment>
+          <Fragment slot="title">{a.id}</Fragment>
 
           {a.certificate && (
             <a
@@ -72,9 +61,9 @@ const highlights = achievements.filter((a) => a.kind === "finalista").length;
 
             {(a.projectId || a.credentialUrl) && (
               <div class="mt-auto pt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm">
-                {a.projectId && <a href={`#proyecto-${a.projectId}`} class="no-underline">{t.achievements.seeProject}</a>}
+                {a.projectId && <a href={`#proyecto-${a.projectId}`} class="py-1 no-underline">{t.achievements.seeProject}</a>}
                 {a.credentialUrl && (
-                  <a href={a.credentialUrl} target="_blank" rel="noopener noreferrer" class="no-underline">
+                  <a href={a.credentialUrl} target="_blank" rel="noopener noreferrer" class="py-1 no-underline">
                     {t.achievements.credential} ↗<span class="sr-only"> {t.a11y.opensNewTab}</span>
                   </a>
                 )}
@@ -109,9 +98,5 @@ const highlights = achievements.filter((a) => a.kind === "finalista").length;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s var(--ease-out);
-  }
-  .achievement-media:hover img {
-    transform: scale(1.03);
   }
 </style>

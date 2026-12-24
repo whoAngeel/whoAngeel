@@ -11,7 +11,6 @@ export const en: UI = {
     opensNewTab: "(opens in a new tab)",
     stack: "Stack",
   },
-  loader: "loading",
   nav: {
     label: "Sections",
     experience: "Experience",
@@ -25,7 +24,7 @@ export const en: UI = {
   hero: {
     role: "Applied AI & Full Stack Engineer",
     bio:
-      'Computer Systems Engineer. I build backends with <span class="text-charm-text">Python</span> and <span class="text-charm-text">Go</span>, and frontends with React, Flutter and Astro. I have shipped production services on Google Cloud — from Cloud Functions to microservices on GKE — using multimodal AI to validate documents. I love solving real problems with well-built technology, competing in hackathons and building terminal tools.',
+      'Computer Systems Engineer. I build backends with <span class="text-charm-text">Python</span> and <span class="text-charm-text">Go</span>, and frontends with React, Flutter and Astro. I have shipped production services on Google Cloud, from Cloud Functions to microservices on GKE, using multimodal AI to validate documents. I also compete in hackathons and build terminal tools, such as gofwd.',
     ctaProjects: "see projects",
     ctaAchievements: "achievements",
     ctaContact: "contact",
@@ -37,7 +36,7 @@ export const en: UI = {
     experience: { title: "Experience" },
     projects: {
       title: "Projects",
-      lead: "Personal products and hackathon projects",
+      lead: "Personal products, client work and hackathon projects",
     },
     achievements: {
       title: "Achievements",
@@ -46,7 +45,7 @@ export const en: UI = {
     skills: { title: "Skills" },
     contact: {
       title: "Contact",
-      lead: "Open to collaborations, opportunities or just a virtual coffee.",
+      lead: "Write to me about a role, a project or a collaboration.",
     },
   },
   projects: {
@@ -78,10 +77,7 @@ export const en: UI = {
     },
   },
   achievements: {
-    prizes: (n) => (n === 1 ? "award" : "awards"),
-    tops: (n) => (n === 1 ? "national top" : "national tops"),
-    scope: "national and international hackathons",
-    seeProject: "→ see project",
+    seeProject: "see project",
     credential: "credential",
     viewCertificate: (title) => `View certificate for ${title}`,
     kind: {
@@ -99,6 +95,6 @@ export const en: UI = {
     tools: "Tools",
   },
   contact: {
-    footer: "made with Astro and lots of coffee",
+    footer: "made with Astro",
   },
 };

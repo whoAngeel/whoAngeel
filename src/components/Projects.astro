@@ -450,7 +450,6 @@ const total = pad(projects.length);
 
 <script>
   import gsap from "gsap";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
   import { CardSwap } from "../scripts/card-swap";
 
   type View = "swap" | "grid";
@@ -565,8 +564,6 @@ const total = pad(projects.length);
         /* storage unavailable: preference just isn't remembered */
       }
     }
-    // Hidden → visible changes layout; recompute scroll-reveal positions.
-    ScrollTrigger.refresh();
   };
 
   tabs.forEach((tab, i) => {

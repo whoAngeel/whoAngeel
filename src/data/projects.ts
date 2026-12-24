@@ -271,8 +271,8 @@ const raw: Project[] = [
     tags: ["hackathon", "nasa"],
     award: { kind: "top", event: "NASA Space Apps Challenge 2025" },
     detail: {
-      es: "Aplicación web interactiva para democratizar el estudio de exoplanetas con Inteligencia Artificial, destacada en la etapa nacional del hackathon de la NASA. Unifica datos públicos de misiones espaciales y usa modelos predictivos para analizar y visualizar la habitabilidad de mundos distantes en tiempo real.",
-      en: "Interactive web app that democratizes the study of exoplanets with Artificial Intelligence, a standout project in the national stage of NASA's hackathon. It unifies public space-mission data and uses predictive models to analyze and visualize the habitability of distant worlds in real time.",
+      es: "Análisis de datos de exoplanetas con machine learning, sobre un backend serverless en Google Cloud. Recibe un CSV, identifica con Gemini si viene de Kepler, TESS o K2, entrena modelos en segundo plano (Random Forest, Gradient Boosting o XGBoost) y predice sobre datos nuevos.",
+      en: "Exoplanet data analysis with machine learning, on a serverless Google Cloud backend. It takes a CSV, uses Gemini to identify whether it comes from Kepler, TESS or K2, trains models in the background (Random Forest, Gradient Boosting or XGBoost) and predicts on new data.",
     },
     code: "https://github.com/whoAngeel/exoplanets-with-ai",
   },

@@ -32,51 +32,10 @@ const { title = t.meta.title, description = t.meta.description } = Astro.props;
     </head>
     <body>
         <a href="#main" class="skip-link">{t.a11y.skipLink}</a>
-        <div id="loader" aria-hidden="true">
-            <div class="loader-content">
-                <div class="loader-pct" id="loader-pct">0%</div>
-                <div id="loader-bar-track">
-                    <div id="loader-bar"></div>
-                </div>
-                <div class="loader-label">{t.loader}</div>
-            </div>
-        </div>
         <canvas id="grid-paint" aria-hidden="true"></canvas>
 		<Header />
         <slot />
     </body>
-    <script>
-        /**
-         * Boot loader. Progress is time-based (not frame-count based) so it
-         * always finishes in ~LOADER_MS even when rAF is throttled, e.g. in a
-         * background tab. It never blocks content longer than that.
-         */
-        (() => {
-            const LOADER_MS = 700;
-            const bar = document.getElementById("loader-bar");
-            const pct = document.getElementById("loader-pct");
-            const wrap = document.getElementById("loader");
-            if (!bar || !pct || !wrap) return;
-
-            const t0 = performance.now();
-            const done = () => {
-                wrap.classList.add("loader-hidden");
-                setTimeout(() => wrap.remove(), 450);
-            };
-            const step = (now: number) => {
-                const p = Math.min(1, (now - t0) / LOADER_MS);
-                // ease-out so it feels like it "settles" at 100%
-                const v = Math.round((1 - Math.pow(1 - p, 3)) * 100);
-                bar.style.width = v + "%";
-                pct.textContent = v + "%";
-                if (p < 1) requestAnimationFrame(step);
-                else setTimeout(done, 150);
-            };
-            requestAnimationFrame(step);
-            // Safety net if rAF is paused entirely.
-            setTimeout(done, LOADER_MS + 1200);
-        })();
-    </script>
 <style>
   /* Added by the cursor script, so the native pointer is never lost without JS. */
   :global(body.grid-cursor) {
@@ -107,81 +66,6 @@ const { title = t.meta.title, description = t.meta.description } = Astro.props;
     inset: 0;
     z-index: 1;
     pointer-events: none;
-  }
-
-    #loader {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    background: var(--charm-bg);
-    transition: opacity 0.4s;
-  }
-
-  #loader::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background:
-      linear-gradient(to right, var(--grid-line) 1px, transparent 1px) 0 0 / var(--cell-w) var(--cell-h),
-      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px) 0 0 / var(--cell-w) var(--cell-h);
-  }
-
-  .loader-content {
-    width: 200px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .loader-pct {
-    font-family: var(--font-mono);
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--charm-accent-text);
-    line-height: 1;
-    margin-bottom: 0.25rem;
-  }
-
-  #loader-bar-track {
-    width: 100%;
-    height: 16px;
-    background: var(--charm-surface);
-    border-radius: 0;
-    overflow: hidden;
-  }
-
-  #loader-bar {
-    height: 100%;
-    width: 0%;
-    background: var(--charm-accent-soft);
-    border-radius: 0;
-    transition: width 0.12s ease-out;
-  }
-
-  .loader-label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--charm-muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-
-  #loader.loader-hidden {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    #loader {
-      display: none;
-    }
   }
 
   @media (hover: none) {
