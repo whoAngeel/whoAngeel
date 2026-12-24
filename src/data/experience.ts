@@ -28,10 +28,10 @@ export const experience: ExperienceRole[] = [
     org: { es: "Clínica MOSEB · Proyecto independiente", en: "Clínica MOSEB · Independent project" },
     projects: [
       {
-        title: { es: "Sistema de inventario hospitalario", en: "Hospital inventory system" },
+        title: { es: "Sistema de gestión hospitalaria", en: "Hospital management system" },
         detail: {
-          es: "Arquitectura y desarrollo desde cero del inventario de farmacia y almacén, con API REST en Go y frontend en Next.js. Operaciones de stock concurrentes probadas contra PostgreSQL real, contrato OpenAPI generado desde Go y CI/CD con GitHub Actions que promueve cada versión de staging a producción.",
-          en: "Architecture and development from scratch of the pharmacy and warehouse inventory, with a Go REST API and a Next.js frontend. Concurrent stock operations tested against real PostgreSQL, an OpenAPI contract generated from Go, and GitHub Actions CI/CD that promotes each release from staging to production.",
+          es: "Arquitectura y desarrollo desde cero de un sistema en Go y Next.js que conecta farmacia, almacén, enfermería y administración. Cubre inventario con trazabilidad por lote, solicitudes y surtido por área, costos y precios con flujo de aprobación, permisos por rol, acceso con contraseña o PIN y auditoría. Operaciones concurrentes probadas contra PostgreSQL real, contrato OpenAPI generado desde Go y CI/CD con ambientes de staging y producción.",
+          en: "Architecture and development from scratch of a Go and Next.js system connecting pharmacy, warehouse, nursing and administration. It covers inventory with lot traceability, requests and fulfillment by area, costs and prices with an approval flow, role-based permissions, password or PIN login, and auditing. Concurrent operations tested against real PostgreSQL, an OpenAPI contract generated from Go, and CI/CD with staging and production environments.",
         },
         stack: ["Go", "PostgreSQL", "Next.js", "TypeScript", "OpenAPI", "Docker", "GitHub Actions"],
       },

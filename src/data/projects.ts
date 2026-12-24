@@ -94,12 +94,12 @@ const raw: Project[] = [
   {
     id: "moseb",
     order: 4,
-    name: { es: "Clínica MOSEB — Inventario hospitalario", en: "Clínica MOSEB — Hospital Inventory" },
+    name: { es: "Clínica MOSEB — Gestión hospitalaria", en: "Clínica MOSEB — Hospital Management" },
     stack: ["Go", "PostgreSQL", "Next.js", "React", "TypeScript", "OpenAPI", "Docker"],
     tags: ["cliente"],
     detail: {
-      es: "Sistema de inventario para farmacia y almacén de una clínica, construido desde cero con una API REST en Go y frontend en Next.js. Trazabilidad por lote y caducidad, despacho FEFO, kardex inmutable y costeo. El contrato OpenAPI se genera desde Go y de ahí los tipos de TypeScript.",
-      en: "Pharmacy and warehouse inventory system for a clinic, built from scratch with a Go REST API and a Next.js frontend. Lot and expiration traceability, FEFO dispatch, an immutable stock ledger and costing. The OpenAPI contract is generated from Go, and the TypeScript types from it.",
+      es: "Sistema de gestión para una clínica, construido desde cero en Go y Next.js. Reúne farmacia y almacén, solicitudes de enfermería por área, catálogos, costos y precios con aprobación, y usuarios con permisos por rol. Incluye trazabilidad por lote y caducidad, despacho FEFO, control de medicamentos controlados, kardex inmutable y auditoría de accesos y cambios.",
+      en: "Management system for a clinic, built from scratch with Go and Next.js. It brings together pharmacy and warehouse, nursing requests by area, catalogs, costs and prices with approval, and users with role-based permissions. Includes lot and expiration traceability, FEFO dispatch, controlled-medication tracking, an immutable stock ledger and auditing of access and changes.",
     },
   },
   {
