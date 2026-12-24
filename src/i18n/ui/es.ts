@@ -13,6 +13,7 @@ export const es = {
     opensNewTab: "(abre en otra pestaña)",
     stack: "Stack",
   },
+  loader: "cargando",
   nav: {
     label: "Secciones",
     experience: "Experiencia",

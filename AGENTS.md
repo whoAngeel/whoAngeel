@@ -42,12 +42,12 @@ Es una sola página (`src/views/Home.astro`, renderizada por `src/pages/index.as
 - La vista elegida se guarda en `localStorage` (`projects-view`) y se aplica antes del primer render vía script inline en `Layout.astro` (`html[data-projects-view]`). Sin JS se muestra el grid.
 - Clases globales en `global.css`: `.tui-chip`, `.tui-badge`, `.tui-btn`, `.tui-prompt`, `.tui-cursor`.
 
-## Movimiento
-
-- El hero aparece al cargar (fade-in + slide-up) solo con CSS. No hay pantalla de carga: el contenido es visible sin JavaScript.
-- Las secciones, tarjetas y tags no se animan con el scroll.
-- GSAP se usa solo en la pila de proyectos (`card-swap.ts`).
-- Todo se desactiva con `prefers-reduced-motion`.
+Las animaciones de scroll usan GSAP + ScrollTrigger:
+- Hero aparece al cargar (fade-in + slide-up)
+- Secciones aparecen con scroll (ScrollTrigger, fade-in + slide-up)
+- Tags de habilidades con stagger por categoría
+- Todo se desactiva con `prefers-reduced-motion`
+- La pantalla de carga (`Layout.astro`) solo se muestra con JavaScript activo (`html.js`)
 
 ## i18n
 

@@ -11,6 +11,7 @@ export const en: UI = {
     opensNewTab: "(opens in a new tab)",
     stack: "Stack",
   },
+  loader: "loading",
   nav: {
     label: "Sections",
     experience: "Experience",
