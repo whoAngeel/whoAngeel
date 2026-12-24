@@ -66,8 +66,45 @@ const raw: Project[] = [
     demo: "https://rago.whoangel.work",
   },
   {
-    id: "senda",
+    id: "trasgo",
     order: 2,
+    name: "Trasgo",
+    stack: ["Go", "gRPC", "Protocol Buffers", "NATS JetStream", "SQLite", "S3", "Python", "Svelte", "Docker"],
+    tags: ["personal"],
+    detail: {
+      es: "Plataforma distribuida para ejecutar trabajos de OCR y GPU en máquinas remotas. Un coordinador y un worker en Go se comunican por gRPC con mTLS; NATS JetStream, un outbox transaccional, leases y reintentos automáticos recuperan los trabajos interrumpidos. Incluye almacenamiento compatible con S3 y un dashboard de monitoreo.",
+      en: "Distributed platform for running OCR and GPU jobs on remote machines. A Go coordinator and worker communicate over gRPC with mTLS; NATS JetStream, a transactional outbox, leases and automatic retries recover interrupted jobs. Includes S3-compatible storage and a monitoring dashboard.",
+    },
+    code: "https://github.com/whoAngeel/trasgo",
+  },
+  {
+    id: "gofwd",
+    order: 3,
+    name: "gofwd",
+    images: ["/projects/gofwd/demo.gif"],
+    imageFit: "contain",
+    stack: ["Go", "Cobra", "Bubble Tea", "SSH", "GitHub Actions"],
+    tags: ["personal"],
+    detail: {
+      es: "CLI y TUI para manejar túneles SSH hacia una máquina de desarrollo remota. Asigna a cada puerto remoto un nombre y un puerto local estable, agrupa puertos en perfiles y restaura los túneles caídos, sin instalar nada en el servidor. Binarios para Linux y macOS.",
+      en: "CLI and TUI for managing SSH tunnels to a remote development machine. It gives each remote port a name and a stable local port, groups ports into profiles and restores dropped tunnels, with nothing to install on the server. Binaries for Linux and macOS.",
+    },
+    code: "https://github.com/whoAngeel/gofwd",
+  },
+  {
+    id: "moseb",
+    order: 4,
+    name: { es: "Clínica MOSEB — Inventario hospitalario", en: "Clínica MOSEB — Hospital Inventory" },
+    stack: ["Go", "PostgreSQL", "Next.js", "React", "TypeScript", "OpenAPI", "Docker"],
+    tags: ["cliente"],
+    detail: {
+      es: "Sistema de inventario para farmacia y almacén de una clínica, construido desde cero con una API REST en Go y frontend en Next.js. Trazabilidad por lote y caducidad, despacho FEFO, kardex inmutable y costeo. El contrato OpenAPI se genera desde Go y de ahí los tipos de TypeScript.",
+      en: "Pharmacy and warehouse inventory system for a clinic, built from scratch with a Go REST API and a Next.js frontend. Lot and expiration traceability, FEFO dispatch, an immutable stock ledger and costing. The OpenAPI contract is generated from Go, and the TypeScript types from it.",
+    },
+  },
+  {
+    id: "senda",
+    order: 5,
     name: "Senda",
     stack: ["Go", "Gin", "MongoDB", "MinIO", "Redis", "Ollama", "WebSockets"],
     tags: ["personal", "wip"],
@@ -79,7 +116,7 @@ const raw: Project[] = [
   },
   {
     id: "oaxaca-artisan",
-    order: 3,
+    order: 6,
     name: "Oaxaca Artisan",
     images: [
       "/projects/split-payments/image.png",
@@ -96,7 +133,7 @@ const raw: Project[] = [
   },
   {
     id: "mori",
-    order: 4,
+    order: 7,
     name: "Mori",
     images: [
       "/projects/mori/home.png",

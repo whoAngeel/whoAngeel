@@ -22,6 +22,22 @@ export interface ExperienceRole {
 
 export const experience: ExperienceRole[] = [
   {
+    id: "moseb",
+    period: { es: "Oct 2026 — Presente", en: "Oct 2026 — Present" },
+    title: { es: "Lead Developer", en: "Lead Developer" },
+    org: { es: "Clínica MOSEB · Proyecto independiente", en: "Clínica MOSEB · Independent project" },
+    projects: [
+      {
+        title: { es: "Sistema de inventario hospitalario", en: "Hospital inventory system" },
+        detail: {
+          es: "Arquitectura y desarrollo desde cero del inventario de farmacia y almacén, con API REST en Go y frontend en Next.js. Operaciones de stock concurrentes probadas contra PostgreSQL real, contrato OpenAPI generado desde Go y CI/CD con GitHub Actions que promueve cada versión de staging a producción.",
+          en: "Architecture and development from scratch of the pharmacy and warehouse inventory, with a Go REST API and a Next.js frontend. Concurrent stock operations tested against real PostgreSQL, an OpenAPI contract generated from Go, and GitHub Actions CI/CD that promotes each release from staging to production.",
+        },
+        stack: ["Go", "PostgreSQL", "Next.js", "TypeScript", "OpenAPI", "Docker", "GitHub Actions"],
+      },
+    ],
+  },
+  {
     id: "scory",
     period: { es: "Nov 2025 — Presente", en: "Nov 2025 — Present" },
     title: { es: "Desarrollador Full Stack", en: "Full Stack Developer" },
@@ -33,10 +49,10 @@ export const experience: ExperienceRole[] = [
       {
         title: { es: "Plataforma de verificación KYC/KYB", en: "KYC/KYB verification platform" },
         detail: {
-          es: "Desarrollo full stack de la plataforma: backend en Python sobre PostgreSQL y frontend en React y Next.js. Diseño y mantengo agentes de IA con n8n y LangChain que procesan grandes volúmenes de documentos de identidad y empresariales, orquestados en más de 60 workflows de n8n.",
-          en: "Full stack development of the platform: Python backend on PostgreSQL and a React and Next.js frontend. I design and maintain AI agents with n8n and LangChain that process large volumes of identity and business documents, orchestrated across 60+ n8n workflows.",
+          es: "Desarrollo full stack de la plataforma, con backend en Python/FastAPI sobre PostgreSQL y frontend en React y Next.js. Diseñé agentes de IA con n8n y LangChain y lideré la migración del análisis documental a un worker nativo en Python con arquitectura hexagonal, OCR de respaldo, prompts versionados y más de 500 pruebas. Los trabajos corren en una cola sobre PostgreSQL con reintentos y checkpoints para retomar los interrumpidos.",
+          en: "Full stack development of the platform, with a Python/FastAPI backend on PostgreSQL and a React and Next.js frontend. I designed AI agents with n8n and LangChain and led the migration of document analysis to a native Python worker with hexagonal architecture, OCR fallback, versioned prompts and 500+ tests. Jobs run on a PostgreSQL queue with retries and checkpoints to resume interrupted work.",
         },
-        stack: ["Python", "PostgreSQL", "React", "Next.js", "n8n", "LangChain"],
+        stack: ["Python", "FastAPI", "PostgreSQL", "React", "Next.js", "n8n", "LangChain", "OCR"],
       },
       {
         title: { es: "Infraestructura y DevOps", en: "Infrastructure & DevOps" },

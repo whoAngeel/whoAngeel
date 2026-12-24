@@ -3,8 +3,8 @@ import type { UI } from "../index";
 
 export const en: UI = {
   meta: {
-    title: "whoAngeel — Angel Zorrilla · Full stack developer",
-    description: "Portfolio of Angel Jesus Zorrilla Cuevas (whoAngeel): full stack developer, Python and Go backends, applied AI and hackathons.",
+    title: "whoAngeel — Angel Zorrilla · Applied AI & Full Stack Engineer",
+    description: "Portfolio of Angel Jesus Zorrilla Cuevas (whoAngeel): Applied AI & Full Stack Engineer. Applied AI, Python and Go backends, and hackathons.",
   },
   a11y: {
     skipLink: "Skip to content",
@@ -23,12 +23,13 @@ export const en: UI = {
     language: "Language",
   },
   hero: {
-    role: "Full stack developer",
+    role: "Applied AI & Full Stack Engineer",
     bio:
       'Computer Systems Engineer. I build backends with <span class="text-charm-text">Python</span> and <span class="text-charm-text">Go</span>, and frontends with React, Flutter and Astro. I have shipped production services on Google Cloud — from Cloud Functions to microservices on GKE — using multimodal AI to validate documents. I love solving real problems with well-built technology, competing in hackathons and building terminal tools.',
     ctaProjects: "see projects",
     ctaAchievements: "achievements",
     ctaContact: "contact",
+    ctaCv: "view CV",
     available: "available",
   },
   sections: {
@@ -65,6 +66,7 @@ export const en: UI = {
     award: { ganador: "WINNER", top: "NATIONAL TOP" },
     tags: {
       personal: "personal",
+      cliente: "client",
       wip: "wip",
       hackathon: "hackathon",
       interledger: "interledger",

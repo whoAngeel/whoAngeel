@@ -4,7 +4,7 @@
 
 La página de inicio (`/`) debe contener:
 
-1. **ASCII art** — animación "whoami" (port vanilla de React Bits `ASCIIText`, en `src/scripts/ascii-text.ts`, cargada en diferido con three.js). Fallback estático figlet si no hay WebGL.
+1. **ASCII art** — animación "whoami" (port vanilla de React Bits `ASCIIText`, en `src/scripts/ascii-text.ts`, cargada en diferido con three.js). Sin WebGL, la misma animación se calcula en canvas 2D; sin JS queda el figlet estático.
 2. **Quién soy** — nombre: Angel Jesus Zorrilla Cuevas (whoAngeel). Rol: desarrollador. Breve presentación de una línea.
 3. **Sobre mí** — párrafo corto describiendo stack, experiencia, lo que me apasiona.
 
@@ -17,7 +17,7 @@ El header debe tener el siguiente order:
 - **Logros**
 - **Habilidades**
 - **Contacto**
-- **Descargar CV** (botón con acento púrpura)
+- **Descargar CV** (botón con acento púrpura; descarga `public/cv/Angel_Zorrilla_CV.pdf`, ruta en `src/data/cv.ts`)
 
 Ya no mostrar "Home" ni "About" como links separados — la sección principal es el propio home.
 

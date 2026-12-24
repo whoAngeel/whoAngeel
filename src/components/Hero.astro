@@ -7,10 +7,11 @@
  *   ❯ █               → idle prompt with block cursor
  * plus a Bubble Tea–style status bar.
  *
- * The figlet <pre> is the no-JS / no-WebGL fallback and is swapped out
- * once the WebGL animation initialises.
+ * The figlet <pre> is the no-JS fallback and is swapped out once the
+ * animation initialises (WebGL, or plain 2D canvas when unavailable).
  */
 import Frame from "./Frame.astro";
+import { CV_PATH } from "../data/cv";
 import { getLocale, localeMeta, shell, useTranslations } from "../i18n";
 
 const locale = getLocale(Astro.currentLocale);
@@ -53,6 +54,9 @@ __      _| |__   ___   __ _ _ __ ___ (_)
         <a href="#proyectos" class="tui-btn tui-btn--primary">{t.hero.ctaProjects}</a>
         <a href="#logros" class="tui-btn">{t.hero.ctaAchievements}</a>
         <a href="#contacto" class="tui-btn">{t.hero.ctaContact}</a>
+        <a href={CV_PATH} target="_blank" rel="noopener" class="tui-btn">
+          {t.hero.ctaCv}<span aria-hidden="true">↗</span><span class="sr-only">{t.a11y.opensNewTab}</span>
+        </a>
       </div>
 
       <p class="hero-line mt-8" aria-hidden="true">
@@ -93,6 +97,8 @@ __      _| |__   ___   __ _ _ __ ___ (_)
 
   .ascii-stage {
     position: relative;
+    /* JetBrains Mono ligatures would merge glyphs and distort the art. */
+    font-variant-ligatures: none;
     height: clamp(9rem, 26vw, 17rem);
     margin-inline: -0.5rem;
     overflow: hidden;
@@ -164,7 +170,7 @@ __      _| |__   ___   __ _ _ __ ___ (_)
 <script>
   /**
    * Lazy-load three.js + the ASCII renderer so they don't block first paint.
-   * Any failure (no WebGL, old browser) leaves the static figlet in place.
+   * Any failure (e.g. an old browser) leaves the static figlet in place.
    */
   const stage = document.querySelector<HTMLElement>("[data-ascii-text]");
 
@@ -175,8 +181,9 @@ __      _| |__   ___   __ _ _ __ ___ (_)
         const narrow = window.matchMedia("(max-width: 639px)").matches;
         const ascii = new AsciiText(stage, {
           text: stage.dataset.asciiText ?? "whoami",
-          asciiFontSize: narrow ? 6 : 9,
-          planeBaseHeight: 12,
+          asciiFontSize: narrow ? 6 : 7,
+          planeBaseHeight: narrow ? 12 : 16,
+          waveStrength: narrow ? 1 : 0.45,
         });
         await ascii.init();
         stage.classList.add("is-live");

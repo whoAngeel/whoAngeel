@@ -18,6 +18,8 @@
  *   - Rendering pauses when off-screen or the tab is hidden, and is capped
  *     at `maxFps` to keep CPU usage low.
  *   - `prefers-reduced-motion`: renders a single static frame, no loop.
+ *   - Without WebGL (common on desktops with GPU acceleration disabled) the
+ *     same wave/tilt is computed per character cell from the 2D text canvas.
  */
 import {
   CanvasTexture,
@@ -39,6 +41,8 @@ export interface AsciiTextOptions {
   /** Max plane height in world units (React Bits `planeBaseHeight`). */
   planeBaseHeight?: number;
   enableWaves?: boolean;
+  /** Wave amplitude multiplier; lower keeps large text legible. */
+  waveStrength?: number;
   fontFamily?: string;
   maxFps?: number;
   /** Fraction of the visible width the text may occupy. */
@@ -109,7 +113,10 @@ export class AsciiText {
   private readonly sampler: HTMLCanvasElement;
   private readonly samplerCtx: CanvasRenderingContext2D;
 
-  private renderer!: WebGLRenderer;
+  /** Null when WebGL is unavailable; frames are then computed in 2D. */
+  private renderer: WebGLRenderer | null = null;
+  private source!: ImageData;
+  private tilt = { x: 0, y: 0 };
   private camera!: PerspectiveCamera;
   private scene!: Scene;
   private mesh!: Mesh<PlaneGeometry, ShaderMaterial>;
@@ -136,6 +143,7 @@ export class AsciiText {
       textFontSize: 200,
       planeBaseHeight: 8,
       enableWaves: true,
+      waveStrength: 1,
       fontFamily: '"JetBrains Mono", ui-monospace, monospace',
       maxFps: 30,
       fit: 0.92,
@@ -152,25 +160,31 @@ export class AsciiText {
     this.samplerCtx.imageSmoothingEnabled = false;
   }
 
-  /** Throws if WebGL is unavailable so callers can keep a static fallback. */
   async init() {
-    const { fontFamily, text, textFontSize, enableWaves } = this.opts;
+    const { fontFamily, text, textFontSize, enableWaves, waveStrength } = this.opts;
     try {
       await document.fonts.load(`600 ${textFontSize}px ${fontFamily}`);
     } catch {
       /* Fallback font is fine. */
     }
 
-    this.renderer = new WebGLRenderer({ antialias: false, alpha: true });
-    this.renderer.setPixelRatio(1);
-    this.renderer.setClearColor(0x000000, 0);
+    const textCanvas = createTextCanvas(text, textFontSize, fontFamily);
+    this.textAspect = textCanvas.width / textCanvas.height;
+
+    try {
+      this.renderer = new WebGLRenderer({ antialias: false, alpha: true });
+      this.renderer.setPixelRatio(1);
+      this.renderer.setClearColor(0x000000, 0);
+    } catch {
+      this.source = textCanvas
+        .getContext("2d")!
+        .getImageData(0, 0, textCanvas.width, textCanvas.height);
+    }
 
     this.camera = new PerspectiveCamera(CAMERA_FOV, 1, 1, 1000);
     this.camera.position.z = CAMERA_Z;
     this.scene = new Scene();
 
-    const textCanvas = createTextCanvas(text, textFontSize, fontFamily);
-    this.textAspect = textCanvas.width / textCanvas.height;
     this.texture = new CanvasTexture(textCanvas);
     this.texture.minFilter = NearestFilter;
 
@@ -183,7 +197,7 @@ export class AsciiText {
       uniforms: {
         uTime: { value: 0 },
         uTexture: { value: this.texture },
-        uEnableWaves: { value: enableWaves && !this.reducedMotion ? 1 : 0 },
+        uEnableWaves: { value: enableWaves && !this.reducedMotion ? waveStrength : 0 },
       },
     });
     this.mesh = new Mesh(geometry, material);
@@ -240,7 +254,7 @@ export class AsciiText {
     this.pre.style.fontSize = `${asciiFontSize}px`;
     this.pre.style.fontFamily = fontFamily;
 
-    this.renderer.setSize(width, height, false);
+    this.renderer?.setSize(width, height, false);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.fit();
@@ -283,6 +297,11 @@ export class AsciiText {
     if (!this.cols || !this.rows) return;
     this.mesh.material.uniforms.uTime.value = Math.sin(seconds);
 
+    if (!this.renderer) {
+      this.pre.textContent = this.asciify2d(Math.sin(seconds));
+      return;
+    }
+
     // Ease the plane's tilt toward the pointer.
     const targetX = lerpRange(this.pointer.y, 0, this.height, 0.5, -0.5);
     const targetY = lerpRange(this.pointer.x, 0, this.width, -0.5, 0.5);
@@ -319,6 +338,59 @@ export class AsciiText {
     return out;
   }
 
+  /**
+   * WebGL-free frame: for every character cell, undo the tilt, perspective
+   * and wave of the vertex shader to find which texel of the text it shows,
+   * then apply the same channel offsets as the fragment shader.
+   */
+  private asciify2d(uTime: number) {
+    const { data, width: texW, height: texH } = this.source;
+    const alphaAt = (u: number, v: number) => {
+      const x = Math.floor(u * texW);
+      const y = Math.floor((1 - v) * texH);
+      return x < 0 || y < 0 || x >= texW || y >= texH ? 0 : data[(x + y * texW) * 4 + 3] / 255;
+    };
+
+    const targetX = lerpRange(this.pointer.y, 0, this.height, 0.5, -0.5);
+    const targetY = lerpRange(this.pointer.x, 0, this.width, -0.5, 0.5);
+    if (!this.reducedMotion) {
+      this.tilt.x += (targetX - this.tilt.x) * 0.05;
+      this.tilt.y += (targetY - this.tilt.y) * 0.05;
+    }
+
+    const h = this.mesh.scale.y;
+    const visibleH = 2 * CAMERA_Z * Math.tan((CAMERA_FOV * Math.PI) / 360);
+    const visibleW = visibleH * this.camera.aspect;
+    const wave = this.mesh.material.uniforms.uEnableWaves.value;
+    const phase = uTime * 5;
+    const last = CHARSET.length - 1;
+
+    let out = "";
+    for (let row = 0; row < this.rows; row++) {
+      const sy = ((0.5 - (row + 0.5) / this.rows) * visibleH) / h;
+      for (let col = 0; col < this.cols; col++) {
+        const sx = (((col + 0.5) / this.cols - 0.5) * visibleW) / h;
+        const z = h * (Math.sin(phase + sx) * wave - sx * Math.sin(this.tilt.y) + sy * Math.sin(this.tilt.x));
+        const depth = (CAMERA_Z - z) / CAMERA_Z;
+        const y = (sy * depth) / Math.cos(this.tilt.x) - Math.cos(phase) * 0.15 * wave;
+        const x = (sx * depth) / Math.cos(this.tilt.y) - Math.sin(phase + y) * 0.5 * wave;
+        const u = x / this.textAspect + 0.5;
+        const v = y + 0.5;
+        if (!alphaAt(u, v)) {
+          out += " ";
+          continue;
+        }
+        const r = Math.cos(uTime + u) * 0.01;
+        const g = Math.tan(u - uTime * 0.5) * 0.01;
+        const b = Math.cos(uTime * 3 + v) * 0.01;
+        const gray = 0.3 * alphaAt(u + r, v + r) + 0.6 * alphaAt(u + g, v + g) + 0.1 * alphaAt(u - b, v - b);
+        out += CHARSET[last - Math.floor((1 - gray) * last)];
+      }
+      out += "\n";
+    }
+    return out;
+  }
+
   dispose() {
     this.stop();
     this.container.removeEventListener("pointermove", this.onPointerMove);
@@ -328,8 +400,8 @@ export class AsciiText {
     this.mesh.geometry.dispose();
     this.mesh.material.dispose();
     this.texture.dispose();
-    this.renderer.dispose();
-    this.renderer.forceContextLoss();
+    this.renderer?.dispose();
+    this.renderer?.forceContextLoss();
     this.pre.remove();
   }
 }

@@ -5,8 +5,8 @@
  */
 export const es = {
   meta: {
-    title: "whoAngeel — Angel Zorrilla · Desarrollador full stack",
-    description: "Portafolio de Angel Jesus Zorrilla Cuevas (whoAngeel): desarrollador full stack, backend en Python y Go, IA aplicada y hackathones.",
+    title: "whoAngeel — Angel Zorrilla · Applied AI & Full Stack Engineer",
+    description: "Portafolio de Angel Jesus Zorrilla Cuevas (whoAngeel): Applied AI & Full Stack Engineer. IA aplicada, backends en Python y Go, y hackathones.",
   },
   a11y: {
     skipLink: "Saltar al contenido",
@@ -25,12 +25,13 @@ export const es = {
     language: "Idioma",
   },
   hero: {
-    role: "Desarrollador full stack",
+    role: "Applied AI & Full Stack Engineer",
     bio:
       'Ingeniero en Sistemas Computacionales. Construyo backends con <span class="text-charm-text">Python</span> y <span class="text-charm-text">Go</span>, y frontends con React, Flutter y Astro. He llevado a producción servicios en Google Cloud — de Cloud Functions a microservicios en GKE — con IA multimodal para validar documentos. Me apasiona resolver problemas reales con tecnología bien hecha, competir en hackathones y construir herramientas de terminal.',
     ctaProjects: "ver proyectos",
     ctaAchievements: "logros",
     ctaContact: "contacto",
+    ctaCv: "ver CV",
     available: "disponible",
   },
   sections: {
@@ -67,6 +68,7 @@ export const es = {
     award: { ganador: "GANADOR", top: "TOP NACIONAL" },
     tags: {
       personal: "personal",
+      cliente: "cliente",
       wip: "wip",
       hackathon: "hackathon",
       interledger: "interledger",
